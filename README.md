@@ -1,26 +1,36 @@
-# Highroller Mobile Detailing, demo website
+# HighRoller Mobile Detailing - Demo Website
 
-Premium mobile detailing site for Myrtle Beach, SC. Next.js 14, Tailwind CSS, Framer Motion. Demo build, no backend, nothing is stored.
+Premium mobile detailing website serving Myrtle Beach, SC.
 
-## Edit the content
+Built with Next.js 14, Tailwind CSS, and Framer Motion. This is a frontend-only demo build with no backend infrastructure. Booking interactions route directly via client-side links, so no user data is stored.
 
-Everything lives in one file: `config/site.js`. Name, phone, prices, towns, reviews, socials, colors, photos. Change it there and redeploy.
+## Configuration & Content
 
-After you buy a real domain, update `SITE_URL` at the top of `config/site.js`. Every meta tag, sitemap entry and JSON-LD URL updates from that one constant.
+All business content and branding are managed from a single central file at `config/site.js`:
+
+* Business details: name, phone number, operating hours, service towns, and social links
+* Pricing models, service packages, and add-ons
+* Customer reviews and local business details
+* Media asset routing for galleries, before/after sliders, and rub-to-clean components
+* `SITE_URL` constant driving all dynamic meta tags, sitemaps, canonical link tags, and JSON-LD structured data
+
+Update `SITE_URL` in `config/site.js` after linking a custom production domain to ensure all SEO tags point to the live URL.
 
 ## Deploy
 
-Double-click `DEPLOY.bat`. It clears stale local folders and runs the Vercel CLI (already logged in on this PC). Vercel builds in the cloud.
+1. Run `DEPLOY.bat` (requires active Vercel CLI session).
+   * Clears local build caches (`.next`) and stale modules.
+   * Triggers cloud compilation via `npx vercel --prod --yes`.
 
-## Run locally
+## Local Development
 
-```
+```bash
 npm install
 npm run dev
 ```
-
 Then open http://localhost:3000
 
-## Photos
-
-All photos are in `public/images` as WebP. The "before" images used by the slider and the rub-to-clean canvas are simulated from real photos for the demo.
+## Media & Assets
+All image assets are stored in public/images in WebP format.
+* Before-and-after image sets and rub-to-clean canvas elements use simulated WebP placeholders for demo purposes.
+* Replace placeholder files with real WebP photos maintaining the existing naming convention, or update file paths inside config/site.js.
